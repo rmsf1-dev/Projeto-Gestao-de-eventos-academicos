@@ -16,7 +16,7 @@ const Atividade = sequelize.define('Atividade',{
         allowNull: false
     },
     data:{
-        type: DataTypes.DATE,
+        type: DataTypes.DATEONLY,
         allowNull:false
     },
     carga_hr:{

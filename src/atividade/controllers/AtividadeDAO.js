@@ -1,6 +1,9 @@
 const Atividade = require('../modelo/Atividade.js')
 const Palestra = require('../modelo/Palestra.js')
 const Minicurso = require('../modelo/Minicurso.js')
+const Inscricao = require('../../inscricao/modelo/Inscricao.js')
+const sequelize = require('../../config/database')
+const {fn, col} = require('sequelize')
 
 
 
@@ -28,6 +31,35 @@ class AtividadeDAO {
                 })
             }
 
+            const atividadesExistentes = await Atividade.findAll({
+                where: {
+                    sala
+                }
+            })
+            console.log('Atividades encontradas:', atividadesExistentes)
+            console.log('Sala recebida:', sala)
+            console.log('Data recebida:', data)
+            
+            //verifica o conflito de salas
+            const conflito = atividadesExistentes.some(atividadeExistente => {
+
+            const horarioExistente = atividadeExistente.horario.split(':')
+            const horarioNovo = horario.split(':')
+
+            const inicioExistente = Number(horarioExistente[0]) * 60 + Number(horarioExistente[1])
+            const inicioNovo = Number(horarioNovo[0]) * 60 + Number(horarioNovo[1])
+
+            const fimExistente = inicioExistente + atividadeExistente.carga_hr * 60
+            const fimNovo = inicioNovo + carga_hr * 60
+
+            return inicioNovo < fimExistente && inicioExistente < fimNovo
+        })
+
+        if (conflito) {
+            return res.status(409).json({
+                erro: 'Já existe uma atividade nessa sala e nesse horário'
+            })
+        }
            
             
             const novaAtividade = new ClasseAtividade(nome, sala, data, carga_hr, vagas, horario)
@@ -78,6 +110,37 @@ class AtividadeDAO {
             return res.status(400).json(error.message)
         }
     }
+
+    async atividadesMaisProcuradas(req, res) {
+
+        try {
+            const relatorio = await Inscricao.findAll({
+                attributes: [
+                    'AtividadeId',
+                    [sequelize.fn('COUNT', sequelize.col('AtividadeId')), 'totalInscricoes']
+                ],
+                include: [
+                    {
+                        model: Atividade,
+                        attributes:['id', 'nome']
+                    }
+
+                ],
+                    group: ['AtividadeId'],
+                    order: [[sequelize.fn('COUNT', sequelize.col('AtividadeId')), 'DESC']]
+            })
+
+            return res.status(200).json(relatorio)
+        }
+        catch(error){
+            return res.status(500).json({
+                erro: 'Erro ao gerar relatório',
+                mensagem: error.message
+            })
+        }
+    }
+
+
     async deletar(req, res) {
         try {
             const atividadeA = await Atividade.findByPk(req.params.id)
@@ -96,7 +159,7 @@ class AtividadeDAO {
         } catch (error) {
                 return res.status(400).json({
                 erro: 'Erro ao excluir atividade',
-                mensagem: eror.message
+                mensagem: error.message
             })
         }
     }
@@ -117,12 +180,61 @@ class AtividadeDAO {
                 })
             }
             await atividadeA.update({
-                nome,sala, data, carga_hr, vagas, horario, inscricoes
+                nome,sala, data, carga_hr, vagas, atividade, horario, inscricoes
             })
             return res.status(200).json(atividadeA)
         }catch (error) {
             return res.status(400).json(error.message)
         }
+        }
+
+        async taxaFrequencia(req, res){
+            try{
+
+                const inscricoes = await Inscricao.findAll({
+                    include: [
+                        {
+                            model: Atividade
+                        }
+                    ]
+                })
+
+                const relatorio = {}
+
+                inscricoes.forEach(inscricao => {
+                    const id = inscricao.AtividadeId
+
+                    if(!relatorio[id]){
+                        relatorio[id] = {
+                            AtividadeId: id, 
+                            nome: inscricao.Atividade.nome,
+                            totalInscricoes: 0,
+                            totalPresentes: 0
+                        }
+                    }
+
+                    relatorio[id].totalInscricoes++
+
+                    if(inscricao.presente){
+                        relatorio[id].totalPresentes++
+                    }
+                })
+
+                const resultado = Object.values(relatorio).map(atividade => {
+                    atividade.taxaFrequencia = (atividade.totalPresentes / atividade.totalInscricoes) * 100
+
+                    return atividade
+                })
+
+                return res.status(200).json(resultado)
+
+            }
+            catch(error){
+                return res.status(500).json({
+                    erro: 'Erro ao gerar relatório',
+                    mensagem: error.message
+                })
+            }
         }
     
     }

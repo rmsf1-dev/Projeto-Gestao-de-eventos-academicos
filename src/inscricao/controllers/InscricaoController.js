@@ -62,7 +62,7 @@ class InscricaoController {
 
                 if(qtdInscricoes >= atividade.vagas){
                     return res.status(409).json({
-                        erro: 'Não hpa mais vagas nesse minicurso'
+                        erro: 'Não há mais vagas nesse minicurso'
                     })
 
                 }
@@ -74,9 +74,26 @@ class InscricaoController {
 
 
             const conflito = inscricoesParticipante.some(inscricao => {
-                return inscricao.Atividade.data === atividade.data &&
-                inscricao.Atividade.horario === atividade.horario
+
+                const atividadeExistente = inscricao.Atividade
+
+                if(atividadeExistente.data !== atividade.data){
+                    return false
+                }
+
+                const horarioExistente = atividadeExistente.horario.split(':')
+                const horarioNovo = atividade.horario.split(':')
+
+                const inicioExistente = Number(horarioExistente[0]) * 60 + Number(horarioExistente[1])
+                const inicioNovo = Number(horarioNovo[0]) * 60 + Number(horarioNovo[1])
+
+                const fimExistente = inicioExistente + atividadeExistente.carga_hr * 60
+                const fimNovo = inicioNovo + atividade.carga_hr * 60
+                
+                return inicioNovo < fimExistente && inicioExistente < fimNovo
             })
+
+
 
             if(conflito){
                 return res.status(409).json({
@@ -199,6 +216,54 @@ class InscricaoController {
         }
     }
 
+   async gerarDeclaracao(req, res) {
+    try{
+        const{participanteId} = req.params
+
+        const participante = await Participante.findByPk(participanteId)
+
+        if(!participante){
+            return res.status(404).json({
+                erro: 'Participante não encontrado'
+            })
+        }
+
+        const inscricoes = await Inscricao.findAll({
+            where: {
+                ParticipanteId: participanteId,
+                presente: true
+            },
+            include: [
+                {model: Atividade}
+            ]
+        })
+
+        //soma as horas totais das atividades que participou
+        const cargaHorariaTotal = inscricoes.reduce((total, inscricao) => {
+            return total + inscricao.Atividade.carga_hr
+        }, 0)
+
+        return res.status(200).json({
+            declaracao: {
+                participante: participante.nome,
+                atividades: inscricoes.map(inscricao => ({
+                    nome: inscricao.Atividade.nome,
+                    data: inscricao.Atividade.data,
+                    cargaHoraria: inscricao.Atividade.carga_hr
+                })),
+                cargaHorariaTotal
+            }
+        })
+
+    }
+    catch(error){
+        return res.status(500).json({
+            erro: 'Erro ao gerar declaração',
+            mensagem: error.message
+    })
+    }
+
+   }  
 
 }
 

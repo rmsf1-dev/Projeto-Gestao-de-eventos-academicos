@@ -26,5 +26,13 @@ router.put('/:id', (req, res) => {
     AtividadeDAO.substituir(req, res)
 })
 
+router.get('/relatorios/mais-procurados', (req, res) => {
+    AtividadeDAO.atividadesMaisProcuradas(req, res)
+})
+
+router.get('/relatorios/taxa-frequencia', (req, res) => {
+    AtividadeDAO.taxaFrequencia(req, res)
+})
+
 
 module.exports = router;
