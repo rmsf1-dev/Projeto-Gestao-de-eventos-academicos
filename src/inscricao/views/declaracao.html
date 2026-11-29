@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+
+    <title>Declaração de Inscrição</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 70px;
+            color: #222;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 22px;
+            margin-bottom: 60px;
+        }
+
+        .conteudo {
+            font-size: 16px;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        .data {
+            margin-top: 50px;
+        }
+
+        .assinatura {
+            margin-top: 150px;
+            text-align: center;
+        }
+
+        .linha {
+            width: 250px;
+            border-top: 1px solid black;
+            margin: auto;
+            padding-top: 10px;
+        }
+.cabecalho {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.cabecalho img {
+    width: 120px;
+    height: auto;
+    object-fit: contain;
+}
+    </style>
+</head>
+
+<body>
+<div class="cabecalho">
+    <img src="{{logo}}" alt="Logo IFAL">
+</div>
+    <h1>DECLARAÇÃO DE INSCRIÇÃO</h1>
+
+    <div class="conteudo">
+        <p>
+
+            Declaramos que <strong>{{nome}}</strong>,
+            inscrito(a) sob o CPF <strong>{{cpf}}</strong>,
+            encontra-se devidamente inscrito(a) na atividade
+            <strong>{{atividade}}</strong>, que será realizada
+            no dia <strong>{{data}}</strong>, às
+            <strong>{{horario}}</strong>, na sala
+            <strong>{{sala}}</strong>.
+        </p>
+    </div>
+
+    <div class="data">
+        Emitido em: {{emissao}}
+    </div>
+
+    <div class="assinatura">
+        <div class="linha">
+            Coordenação do Evento
+        </div>
+    </div>
+
+</body>
+</html>

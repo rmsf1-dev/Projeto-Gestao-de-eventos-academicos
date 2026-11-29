@@ -4,11 +4,11 @@ require('./associacoes');
 require('./atividade/modelo/Atividade')
 require('./palestrante/modelo/palestrante')
 require('./participante/modelo/Participante')
-
+require('./inscricao/rotas/declaracaoRoutes');
 const app = express();//criação de uma aplicação express
 
 app.use(express.json());
-
+const declaracaoRoutes = require('./inscricao/rotas/declaracaoRoutes');
 const participanteRoutes = require('./participante/routes/ParticipanteRoutes');
 const palestranteRoutes = require('./palestrante/routes/palestranteRoutes')
 const atividadeRoutes = require('./atividade/routes/Atividaderotas')
@@ -19,7 +19,7 @@ app.use('/participantes', participanteRoutes)  // /participantes vai combinar co
 app.use('/palestrantes', palestranteRoutes)
 app.use('/atividades', atividadeRoutes)
 app.use('/inscricoes', inscricaoRoutes)
-
+app.use('/inscricao', declaracaoRoutes);
 app.get('/', (req, res) => {
     res.send('servidor de gestão de eventos funcionando')
 })
