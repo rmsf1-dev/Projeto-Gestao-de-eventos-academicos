@@ -34,5 +34,8 @@ router.get('/relatorios/taxa-frequencia', (req, res) => {
     AtividadeDAO.taxaFrequencia(req, res)
 })
 
+router.get('/programacao', (req, res) => {
+    AtividadeDAO.programacao(req, res)
+})
 
 module.exports = router;

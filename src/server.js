@@ -4,6 +4,7 @@ require('./associacoes');
 require('./atividade/modelo/Atividade')
 require('./palestrante/modelo/palestrante')
 require('./participante/modelo/Participante')
+require('./evento/modelo/Evento')
 
 const app = express();//criação de uma aplicação express
 
@@ -13,13 +14,14 @@ const participanteRoutes = require('./participante/routes/ParticipanteRoutes');
 const palestranteRoutes = require('./palestrante/routes/palestranteRoutes')
 const atividadeRoutes = require('./atividade/routes/Atividaderotas')
 const inscricaoRoutes = require('./inscricao/rotas/IncricaoRoutes')
-
+const eventoRoutes = require('./evento/rotas/EventoRoutes')
 
 app.use('/participantes', participanteRoutes)  // /participantes vai combinar com os caminhos do arquivo das rotas
 app.use('/palestrantes', palestranteRoutes)
 app.use('/atividades', atividadeRoutes)
 app.use('/inscricoes', inscricaoRoutes)
-app.use('/inscricao', declaracaoRoutes);
+app.use('/inscricao', declaracaoRoutes)
+app.use('/eventos', eventoRoutes )
 app.get('/', (req, res) => {
     res.send('servidor de gestão de eventos funcionando')
 })
