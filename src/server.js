@@ -4,7 +4,7 @@ require('./associacoes');
 require('./atividade/modelo/Atividade')
 require('./palestrante/modelo/palestrante')
 require('./participante/modelo/Participante')
-require('./inscricao/rotas/declaracaoRoutes');
+
 const app = express();//criação de uma aplicação express
 
 app.use(express.json());

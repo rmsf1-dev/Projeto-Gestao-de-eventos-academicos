@@ -24,24 +24,50 @@ async function gerarDeclaracao(req, res) {
     let browser;
 
     try {
+
+        //buscar o participante
+        const participante = await Participante.findByPk(req.params.id)
+
+        if(!participante){
+            return res.status(404).json({
+                erro: 'Participante não encontrado'
+            })
+        }
         // Busca a inscrição no banco de dados
-        const inscricao = await Inscricao.findByPk(req.params.id, {
-            include: [
-                Participante,
-                Atividade
-            ]
+        const inscricoes = await Inscricao.findAll({
+            where: {
+                ParticipanteId: req.params.id,
+                presente: true
+            },
+            include: [Atividade]
         });
 
-        // Verifica se a inscrição existe
-        if (!inscricao) {
+        // Verifica se existem atividades frequentadas
+        if (inscricoes.length === 0) {
             return res.status(404).json({
-                erro: 'Inscrição não encontrada'
+                erro: 'Nenhuma atividade frequentada encontrada'
             });
         }
 
-        // Obtém os dados relacionados
-        const participante = inscricao.Participante;
-        const atividade = inscricao.Atividade;
+        const cargaHorariaTotal = inscricoes.reduce((total, inscricao) => {
+            return total + Number(inscricao.Atividade.carga_hr)
+        }, 0)
+
+        const listaAtividades = inscricoes.map(inscricao => {
+            const atividade = inscricao.Atividade
+
+            return `
+                <tr>
+                    <td>${escaparHTML(atividade.nome)}</td>
+                    <td>${escaparHTML(atividade.data)}</td>
+                    <td>${escaparHTML(atividade.horario)}</td>
+                    <td>${escaparHTML(atividade.sala)}</td>
+                    <td>${escaparHTML(atividade.carga_hr)}</td>
+                </tr>
+                `;
+        }).join('');
+
+       
 
         // Lê o arquivo HTML
         let html = fs.readFileSync(
@@ -67,14 +93,12 @@ async function gerarDeclaracao(req, res) {
             .replace('{{logo}}', logoURL)
             .replace('{{nome}}', escaparHTML(participante.nome))
             .replace('{{cpf}}', escaparHTML(participante.cpf))
-            .replace('{{atividade}}', escaparHTML(atividade.nome))
-            .replace('{{data}}', escaparHTML(atividade.data))
-            .replace('{{horario}}', escaparHTML(atividade.horario))
-            .replace('{{sala}}', escaparHTML(atividade.sala))
             .replace(
                 '{{emissao}}',
                 new Date().toLocaleDateString('pt-BR')
-            );
+            )
+            .replace('{{atividades}}', listaAtividades)
+            .replace('{{cargaHorariaTotal}}', String(cargaHorariaTotal))
 
         // Abre o navegador
         browser = await puppeteer.launch({

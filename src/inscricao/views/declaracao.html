@@ -4,33 +4,65 @@
 <head>
     <meta charset="UTF-8">
 
-    <title>Declaração de Inscrição</title>
+    <title>Declaração de Participação</title>
 
     <style>
         body {
             font-family: Arial, sans-serif;
-            margin: 70px;
+            margin: 50px;
             color: #222;
         }
 
         h1 {
             text-align: center;
             font-size: 22px;
-            margin-bottom: 60px;
+            margin-bottom: 40px;
+        }
+
+        .cabecalho {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .cabecalho img {
+            width: 120px;
+            height: auto;
         }
 
         .conteudo {
-            font-size: 16px;
+            font-size: 15px;
             line-height: 1.8;
             text-align: justify;
         }
 
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+            font-size: 12px;
+        }
+
+        th, td {
+            border: 1px solid #444;
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #eee;
+        }
+
+        .carga-horaria {
+            margin-top: 25px;
+            font-weight: bold;
+        }
+
         .data {
-            margin-top: 50px;
+            margin-top: 40px;
         }
 
         .assinatura {
-            margin-top: 150px;
+            margin-top: 100px;
             text-align: center;
         }
 
@@ -40,36 +72,43 @@
             margin: auto;
             padding-top: 10px;
         }
-.cabecalho {
-    text-align: center;
-    margin-bottom: 25px;
-}
-
-.cabecalho img {
-    width: 120px;
-    height: auto;
-    object-fit: contain;
-}
     </style>
 </head>
 
 <body>
-<div class="cabecalho">
-    <img src="{{logo}}" alt="Logo IFAL">
-</div>
-    <h1>DECLARAÇÃO DE INSCRIÇÃO</h1>
+
+    <div class="cabecalho">
+        <img src="{{logo}}" alt="Logo IFAL">
+    </div>
+
+    <h1>DECLARAÇÃO DE PARTICIPAÇÃO</h1>
 
     <div class="conteudo">
         <p>
-
             Declaramos que <strong>{{nome}}</strong>,
             inscrito(a) sob o CPF <strong>{{cpf}}</strong>,
-            encontra-se devidamente inscrito(a) na atividade
-            <strong>{{atividade}}</strong>, que será realizada
-            no dia <strong>{{data}}</strong>, às
-            <strong>{{horario}}</strong>, na sala
-            <strong>{{sala}}</strong>.
+            participou das atividades relacionadas abaixo:
         </p>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Atividade</th>
+                <th>Data</th>
+                <th>Horário</th>
+                <th>Sala</th>
+                <th>Carga horária</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {{atividades}}
+        </tbody>
+    </table>
+
+    <div class="carga-horaria">
+        Carga horária total: {{cargaHorariaTotal}} horas
     </div>
 
     <div class="data">
