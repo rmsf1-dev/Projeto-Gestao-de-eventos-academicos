@@ -42,9 +42,13 @@ const Atividade = sequelize.define('Atividade',{
     declaracao:{
         type: DataTypes.STRING,
         allowNull:true
+    },
+    EventoId:{
+        type: DataTypes.INTEGER,
+        allowNull:false
+
     }
 })
 
 module.exports = Atividade
-
 
