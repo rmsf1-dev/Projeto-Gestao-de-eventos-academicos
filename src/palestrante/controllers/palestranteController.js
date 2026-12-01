@@ -4,9 +4,9 @@ class PalestranteController {
     async criar(req, res) {
         try {
 
-            const {nome, email, telefone, instituicao, areaAtuacao, miniCurriculo,ativo,usuarioID } = req.body
+            const {nome, email, telefone, instituicao, areaAtuacao, miniCurriculo,ativo,UsuarioId } = req.body
 
-            if(!nome|| !email|| !telefone|| !instituicao|| !areaAtuacao|| !miniCurriculo||!ativo||!usuarioID){
+            if(!nome|| !email|| !telefone|| !instituicao|| !areaAtuacao|| !miniCurriculo||!ativo||!UsuarioId){
                 return res.status(400).json({
                     erro:'Todos os campos são obrigatórios!!'
                 })
@@ -29,7 +29,7 @@ class PalestranteController {
                 areaAtuacao,
                 miniCurriculo,
                 ativo,
-                usuarioID
+                UsuarioId
             })
 
             return res.status(201).json(palestrante);
@@ -71,7 +71,7 @@ class PalestranteController {
                 });
             }
 
-            const {nome, email, telefone, instituicao, areaAtuacao, miniCurriculo,ativo,usuarioID} = req.body
+            const {nome, email, telefone, instituicao, areaAtuacao, miniCurriculo,ativo,UsuarioId} = req.body
 
 
             if(email) {
@@ -92,7 +92,7 @@ class PalestranteController {
                 areaAtuacao,
                 miniCurriculo,
                 ativo,
-                usuarioID
+                UsuarioId
             })
 
             return res.status(200).json(palestrante)
@@ -148,9 +148,9 @@ class PalestranteController {
                 })
             }
 
-            const {nome, email, telefone, instituicao, areaAtuacao, miniCurriculo,ativo,usuarioID} = req.body
+            const {nome, email, telefone, instituicao, areaAtuacao, miniCurriculo,ativo,UsuarioId} = req.body
 
-            if(!nome|| !email|| !telefone|| !instituicao|| !areaAtuacao|| !miniCurriculo||!ativo||!usuarioID){
+            if(!nome|| !email|| !telefone|| !instituicao|| !areaAtuacao|| !miniCurriculo||!ativo||!UsuarioId){
                 return res.status(400).json({
                     erro: 'Todos os campos são obrigatórios para o put'
                 })
@@ -172,7 +172,7 @@ class PalestranteController {
                 areaAtuacao,
                 miniCurriculo,
                 ativo,
-                usuarioID
+                UsuarioId
                 
             })
 

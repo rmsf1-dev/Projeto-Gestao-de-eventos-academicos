@@ -39,10 +39,6 @@ const Atividade = sequelize.define('Atividade',{
         type: DataTypes.INTEGER,
         allowNull:false
     },
-    declaracao:{
-        type: DataTypes.STRING,
-        allowNull:true
-    },
     EventoId:{
         type: DataTypes.INTEGER,
         allowNull:false
