@@ -23,7 +23,7 @@ app.use("/participantes", participanteRoutes);
 app.use("/palestrantes", palestranteRoutes);
 app.use("/atividades", atividadeRoutes);
 app.use("/inscricoes", inscricaoRoutes);
-app.use("/inscricao", declaracaoRoutes);
+app.use("/inscricoes", declaracaoRoutes);
 app.use("/eventos", eventoRoutes);
 app.use("/usuarios", usuarioRoutes);
 
