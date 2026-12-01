@@ -21,7 +21,7 @@ class PalestranteController {
                 })
             }
             // await: espearr o banco concluir a operação
-            const palestrante = await palestrante.create({
+            const palestrante = await Palestrante.create({
                 nome,
                 email,
                 telefone,
@@ -49,7 +49,7 @@ class PalestranteController {
 
     async listar(req, res) {
         try{
-            const palestrantes = await palestrante.findAll()
+            const palestrantes = await Palestrante.findAll()
 
             return res.status(200).json(palestrantes)
         }
@@ -63,7 +63,7 @@ class PalestranteController {
 
     async atualizar(req, res){
         try{
-            const palestrante = await palestrante.findByPk(req.params.id)
+            const palestrante = await Palestrante.findByPk(req.params.id)
 
             if(!palestrante){
                 return res.status(404).json({
@@ -116,7 +116,7 @@ class PalestranteController {
 
     async deletar(req, res){
         try{
-            const palestrante = await palestrante.findByPk(req.params.id)
+            const palestrante = await Palestrante.findByPk(req.params.id)
 
             if(!palestrante){
                 return res.status(404).json({
@@ -140,7 +140,7 @@ class PalestranteController {
 
     async substituir(req, res) {
         try{
-            const palestrante = await palestrante.findByPk(req.params.id)
+            const palestrante = await Palestrante.findByPk(req.params.id)
 
             if(!palestrante) {
                 return res.status(404).json({
