@@ -22,7 +22,6 @@ function escaparHTML(texto) {
 
 async function gerarDeclaracao(req, res) {
     let browser;
-
     try {
 
         //buscar o participante

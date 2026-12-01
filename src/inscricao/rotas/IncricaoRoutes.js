@@ -19,10 +19,6 @@ router.patch('/:participanteId/:atividadeId/presenca', (req, res) => {
     InscricaoController.registrarPresenca(req,res)
 })
 
-router.get('/:participanteId/declaracao', (req, res) => {
-    InscricaoController.gerarDeclaracao(req, res)
-})
-
 
 
 

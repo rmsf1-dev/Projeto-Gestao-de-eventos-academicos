@@ -40,10 +40,7 @@ const Participante = sequelize.define('Participante', {
         type: DataTypes.STRING,
         allowNull: false
     },
-      usuarioID:{
-    type: DataTypes.INTEGER,
-    allowNull:false,
-  }
+
 })
 
 module.exports = Participante
