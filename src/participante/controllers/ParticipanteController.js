@@ -4,9 +4,9 @@ class ParticipanteController {
     async criar(req, res) {
         try {
 
-            const {nome, email, telefone, cpf, turma, turno } = req.body
+            const {nome, email, telefone, cpf, turma, turno,usuarioID } = req.body
 
-            if(!nome || !email || !telefone || !cpf || !turma || !turno){
+            if(!nome || !email || !telefone || !cpf || !turma || !turno||!usuarioID){
                 return res.status(400).json({
                     erro:'Todos os campos são obrigatórios!!'
                 })
@@ -27,7 +27,8 @@ class ParticipanteController {
                 telefone,
                 cpf,
                 turma,
-                turno
+                turno,
+                usuarioID
             })
 
             return res.status(201).json(participante);
@@ -69,7 +70,7 @@ class ParticipanteController {
                 });
             }
 
-            const {nome, email, telefone, cpf, turma, turno} = req.body
+            const {nome, email, telefone, cpf, turma, turno,usuarioID} = req.body
 
 
             if(email) {
@@ -88,7 +89,8 @@ class ParticipanteController {
                 telefone,
                 cpf,
                 turma,
-                turno
+                turno,
+                usuarioID
             })
 
             return res.status(200).json(participante)
@@ -144,9 +146,9 @@ class ParticipanteController {
                 })
             }
 
-            const {nome, email, telefone, cpf, turma, turno} = req.body
+            const {nome, email, telefone, cpf, turma, turno,usuarioID} = req.body
 
-            if(!nome || !email || !telefone || !cpf || !turma || !turno){
+            if(!nome || !email || !telefone || !cpf || !turma || !turno||!usuarioID){
                 return res.status(400).json({
                     erro: 'Todos os campos são obrigatórios para o put'
                 })
@@ -166,7 +168,9 @@ class ParticipanteController {
                 telefone,
                 cpf,
                 turma,
-                turno
+                turno,
+                usuarioID
+                
             })
 
             return res.status(200).json(participante)

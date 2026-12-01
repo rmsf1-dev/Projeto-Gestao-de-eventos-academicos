@@ -3,7 +3,7 @@ const Palestrante = require('./palestrante/modelo/palestrante');
 const Participante = require('./participante/modelo/Participante');
 const Inscricao = require('./inscricao/modelo/Inscricao')
 const Evento = require('./evento/modelo/Evento')
-
+const Usuario = require('./usuario/modelo/Usuario')
 
 
 // Relacionamento N:N entre Palestrante e Atividade
@@ -32,11 +32,18 @@ Evento.hasMany(Atividade)
 Atividade.belongsTo(Evento)
 
 
+Usuario.hasOne(Participante);
+Participante.belongsTo(Usuario);
+
+
+Usuario.hasOne(Palestrante);
+Palestrante.belongsTo(Usuario);
 
 module.exports = {
     Atividade,
     Palestrante,
     Participante,
     Inscricao,
-    Evento
+    Evento,
+    Usuario
 };

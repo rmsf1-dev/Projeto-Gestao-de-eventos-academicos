@@ -1,5 +1,4 @@
 const express = require("express");
-const cookieParser = require("cookie-parser");
 const sequelize = require("./config/database");
 
 require("./associacoes");
@@ -8,12 +7,9 @@ require("./palestrante/modelo/palestrante");
 require("./participante/modelo/Participante");
 require("./evento/modelo/Evento");
 require("./usuario/modelo/Usuario");
-
 const app = express();
 
 app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
-app.use(cookieParser());
 
 const declaracaoRoutes = require("./inscricao/rotas/declaracaoRoutes");
 const participanteRoutes = require("./participante/routes/ParticipanteRoutes");

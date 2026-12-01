@@ -36,6 +36,10 @@ const Palestrante = sequelize.define("Palestrante", {
     type: DataTypes.BOOLEAN,
     defaultValue: true,
   },
+  usuarioID:{
+    type: DataTypes.INTEGER,
+    allowNull:false,
+  }
 });
 
 module.exports = Palestrante;
