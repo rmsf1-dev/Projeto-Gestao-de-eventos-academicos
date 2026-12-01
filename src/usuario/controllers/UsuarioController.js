@@ -44,7 +44,7 @@ class UsuarioController {
 
     async listar(req, res) {
         try{
-            const usuarios = await usuario.findAll()
+            const usuarios = await Usuario.findAll()
 
             return res.status(200).json(usuarios)
         }
@@ -58,7 +58,7 @@ class UsuarioController {
 
     async atualizar(req, res){
         try{
-            const usuario = await usuario.findByPk(req.params.id)
+            const usuario = await Usuario.findByPk(req.params.id)
 
             if(!usuario){
                 return res.status(404).json({
@@ -106,7 +106,7 @@ class UsuarioController {
 
     async deletar(req, res){
         try{
-            const usuario = await usuario.findByPk(req.params.id)
+            const usuario = await Usuario.findByPk(req.params.id)
 
             if(!usuario){
                 return res.status(404).json({
@@ -130,7 +130,7 @@ class UsuarioController {
 
     async substituir(req, res) {
         try{
-            const usuario = await usuario.findByPk(req.params.id)
+            const usuario = await Usuario.findByPk(req.params.id)
 
             if(!usuario) {
                 return res.status(404).json({
